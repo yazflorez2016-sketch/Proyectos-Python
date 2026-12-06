@@ -1,0 +1,44 @@
+#Gladis Yazmin Florez Estrada
+#Doc: 1116772893
+#Programa: Fundamentos de programación 
+#Grupo: 1172
+#Centro: CEAD Yopal
+#Fuente: Autoria Propia
+
+# Matriz del menú de Humero Parrilla Bar
+
+menu = [
+    ["Hamburguesa", "Comida Rápida", 18000],
+    ["Pizza", "Comida Rápida", 25000],
+    ["Ensalada César", "Saludable", 15000],
+    ["Jugo Natural", "Bebida", 8000],
+    ["Salmón a la Plancha", "Plato Fuerte", 35000],
+    ["Limonada de Coco", "Bebida", 12000]
+]
+
+# Categoría 
+categoria_objetivo = "Comida Rápida"
+umbral_precio = 20000
+
+# Calcular el precio final
+def calcular_precio_final(categoria, precio_base):
+    if categoria == categoria_objetivo and precio_base > umbral_precio:
+        return precio_base * 0.85  # Aplica descuento del 15%
+    else:
+        return precio_base
+
+# Resultados
+print("PROMOCIÓN DEL RESTAURANTE")
+print("-" * 50)
+
+for producto in menu:
+    nombre = producto[0]
+    categoria = producto[1]
+    precio_base = producto[2]
+
+    precio_final = calcular_precio_final(categoria, precio_base)
+
+    print(f"Producto: {nombre}")
+    print(f"Precio base: ${precio_base:,.0f}")
+    print(f"Precio final: ${precio_final:,.0f}")
+    print("-" * 50)
